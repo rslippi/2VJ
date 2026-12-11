@@ -5,7 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Procedimentos da 2ª Vara do Júri</title>
   <!-- [NOVO] Estatísticas de uso (GoatCounter, sem cookies): painel em https://2vj.goatcounter.com -->
-  <script data-goatcounter="https://2vj.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script>
+    // carregado só depois que a página abriu, para nunca atrasar o cabeçalho
+    window.addEventListener('load', () => {
+      const gc = document.createElement('script');
+      gc.async = true;
+      gc.dataset.goatcounter = 'https://2vj.goatcounter.com/count';
+      gc.src = '//gc.zgo.at/count.js';
+      document.head.appendChild(gc);
+    });
+  </script>
   <!-- [NOVO] Favicon: balança da justiça -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%232c3e50%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23f1c40f%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M32%2012v38M21%2050h22M14%2020h36M32%2012l-2%204M32%2012l2%204%22/%3E%3Cpath%20d%3D%22M14%2020l-7%2014a7%205%200%200%200%2014%200zM50%2020l-7%2014a7%205%200%200%200%2014%200z%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2212%22%20r%3D%223%22%20fill%3D%22%23f1c40f%22/%3E%3C/svg%3E">
   <style>
@@ -900,6 +909,33 @@
     @keyframes loginTremer { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
     #footerUsuario a { color: inherit; text-decoration: underline; cursor: pointer; }
     @media print { #loginTela { display: none !important; } }
+    a.util-chip { text-decoration: none; }
+    /* [NOVO] Busca dupla (rirosa): à esquerda os utilitários, à direita os procedimentos */
+    .util-rotinas { display: none; }
+    html.busca-dupla #utilHeader.open:not(.mode-chip) .util-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+    html.busca-dupla #utilHeader.open:not(.mode-chip) .util-panel-head { grid-column: 1 / -1; }
+    html.busca-dupla #utilHeader.open:not(.mode-chip) .util-rotinas { display: block; position: sticky; top: 56px; max-height: calc(100vh - 230px); overflow-y: auto; padding: 14px 20px 20px; border-left: 1px solid #e2e8f0; box-sizing: border-box; }
+    html.busca-dupla #utilHeader.open:not(.mode-chip) .util-panel .email-category-content:not(:has(.sub-category-content)),
+    html.busca-dupla #utilHeader.open:not(.mode-chip) .util-panel .sub-category-content:not(:has(.sub-category-content)) { column-count: 1 !important; }
+    .util-rotinas-titulo { font-size: 15px; font-weight: 700; color: var(--primary); padding: 4px 0 8px; border-bottom: 2px solid #e2e8f0; margin-bottom: 6px; }
+    .util-rotinas-titulo small { font-weight: 500; color: #64748b; font-size: 12.5px; margin-left: 6px; }
+    .util-rotina { display: block; width: 100%; text-align: left; background: none; border: none; border-bottom: 1px solid #f1f2f6; padding: 9px 6px; cursor: pointer; font-family: inherit; color: inherit; border-radius: 6px; }
+    .util-rotina:hover { background: #f1f9ff; }
+    .util-rotina-titulo { font-weight: 600; color: var(--primary); font-size: 14.5px; }
+    .util-rotina-caminho { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+    .util-rotina-trecho { font-size: 12.5px; color: #475569; margin-top: 4px; line-height: 1.45; }
+    .util-rotinas mark { background: #fff1a8; color: inherit; padding: 0 1px; border-radius: 2px; }
+    .util-rotinas-mais { display: block; margin-top: 10px; font-size: 13px; color: var(--accent); background: none; border: none; cursor: pointer; padding: 4px 6px; font-family: inherit; }
+    .util-rotinas-vazio { color: #64748b; font-style: italic; font-size: 14px; padding: 8px 0; }
+    @media (max-width: 760px) {
+      /* no celular: uma coluna só, com os procedimentos primeiro */
+      html.busca-dupla #utilHeader.open:not(.mode-chip) .util-panel { display: flex; flex-direction: column; }
+      html.busca-dupla #utilHeader.open:not(.mode-chip) .util-panel-head { order: 0; }
+      html.busca-dupla #utilHeader.open:not(.mode-chip) .util-panel > * { flex-shrink: 0; }
+      html.busca-dupla #utilHeader.open:not(.mode-chip) .util-rotinas { order: 1; }
+      html.busca-dupla #utilHeader.open:not(.mode-chip) .util-panel-body { order: 2; }
+      html.busca-dupla #utilHeader.open:not(.mode-chip) .util-rotinas { position: static; max-height: none; border-left: none; border-bottom: 2px solid #e2e8f0; }
+    }
     /* [NOVO] Hospitais: os e-mails têm preferência de espaço; o nome ocupa o que sobra e quebra primeiro.
        O nome nunca fica menor que o próprio tamanho (se for curto) nem que 35% da linha (se for longo):
        esse mínimo é calculado no script "Hospitais: largura mínima do nome". */
@@ -918,6 +954,8 @@
     html.modo-convidado #utilHeader .email-category-item[data-category^="Informações do Cartório"],
     html.modo-convidado #utilHeader .email-category-item[data-category="Telefones"],
     html.modo-convidado .util-chip[data-categoria="Telefones"],
+    html.modo-convidado #utilHeader .util-link-btn[href*="plantao_tjsp"],
+    html:not(.modo-convidado) .util-chip-plantao,
     html.modo-convidado #utilHeader .util-links-bloco:has(.util-links-listas),
     html.modo-convidado #utilHeader .util-links-bloco:has(.util-links-docs),
     /* links do OneDrive (sempre escondidos para convidados) e a planilha de unidades prisionais de MG */
@@ -931,7 +969,7 @@
   <!-- [NOVO] Tela de login simulada -->
   <script>
     // LIGA/DESLIGA a tela de login: troque para true para voltar a pedir usuário e senha
-      window.LOGIN_ATIVO = false;
+    window.LOGIN_ATIVO = true;
     // CONVIDADOS: veem só a parte de cima (sem procedimentos, sem Info. Cartório, sem Listas úteis/Documentos do TJSP)
     window.CONVIDADOS = ['convidadotjsp'];
     // Abre a tela de login antes de desenhar a página, se ninguém estiver conectado
@@ -941,6 +979,8 @@
       if (!u) document.documentElement.classList.add('login-aberto');
       else if (window.CONVIDADOS.includes(u)) document.documentElement.classList.add('modo-convidado');
     }
+    // Busca do topo com os procedimentos na coluna da direita: para todos, menos convidados
+    if (!document.documentElement.classList.contains('modo-convidado')) document.documentElement.classList.add('busca-dupla');
   </script>
   <div id="loginTela" role="dialog" aria-modal="true" aria-labelledby="loginTitulo">
     <form class="login-card" id="loginForm" autocomplete="off" novalidate>
@@ -983,6 +1023,7 @@
         <div class="util-panel-body" id="utilPanelBody">
           <div class="util-empty" id="utilEmpty" style="display:none;">Nada encontrado para essa busca.</div>
         </div>
+        <aside class="util-rotinas" id="utilRotinas" aria-label="Procedimentos encontrados"></aside>
       </div>
     </header>
     
@@ -1952,8 +1993,7 @@
       { uf: "DF", email: "ii@pcdf.df.gov.br" },
       { uf: "DF", email: "carlosscsaraiva@gmail.com" },
       { uf: "ES", email: "gab.dei@pc.es.gov.br" },
-      { uf: "GO", email: "gerencia-ii@policiacientifica.gov.br" },
-      { uf: "GO", email: "antecedentes@policiacivil.go.gov.br" },
+      { uf: "GO", email: "fac.sih.pcgo@pc.goias.gov.br" },
       { uf: "MA", email: "ident@periciaoficial.ma.gov.br" },
       { uf: "MT", email: "ginf@politec.mt.gov.br" },
       { uf: "MS", email: "iigpms.decisoesjudiciais@cgp.sejusp.ms.gov.br" },
@@ -5174,12 +5214,8 @@
 
     let resultadoAtivo = -1;
 
-    function handleFreeSearch() {
-      const bruto = searchInput.value.trim();
-      searchResults.innerHTML = '';
-      resultadoAtivo = -1;
-      if (!bruto) { searchResults.style.display = 'none'; return; }
-
+    // Motor da busca de procedimentos (usado pela busca de baixo e pela busca do topo do rirosa)
+    function buscarRotinas(bruto) {
       const termos = termosDaBusca(bruto);
       const frase = semAcento(bruto);
       const achados = [];
@@ -5217,6 +5253,16 @@
       });
 
       achados.sort((x, y) => y.pontos - x.pontos || x.r.ordem - y.r.ordem);
+      return { termos, achados };
+    }
+
+    function handleFreeSearch() {
+      const bruto = searchInput.value.trim();
+      searchResults.innerHTML = '';
+      resultadoAtivo = -1;
+      if (!bruto) { searchResults.style.display = 'none'; return; }
+
+      const { termos, achados } = buscarRotinas(bruto);
 
       achados.forEach(({ r, trecho }) => {
         const itemDiv = document.createElement('div');
@@ -5662,6 +5708,7 @@
         martelo: `<svg ${P}><path d="M14.5 3.5l6 6M12 6l6 6M13.25 4.75l-4.5 4.5 6 6 4.5-4.5M10.5 10.5L3 18l3 3 7.5-7.5M3 21h9"/></svg>`,
         tribunal: `<svg ${P}><path d="M3 9l9-5 9 5M4 9h16M6 9v8M10 9v8M14 9v8M18 9v8M3 20h18M4 17h16"/></svg>`,
         telefone: `<svg ${P}><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>`,
+        plantao: `<svg ${P}><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><circle cx="12" cy="15" r="2.6"/></svg>`,
         item: `<svg ${P}><circle cx="12" cy="12" r="8"/></svg>`
       };
       const CATEGORIAS_CFG = {
@@ -5862,9 +5909,20 @@
           });
           chipsBox.appendChild(chip);
         });
+        // [NOVO] Convidado: "Plantão Criminal" vira botão principal (só aparece no modo convidado)
+        const plantao = document.createElement('a');
+        plantao.className = 'util-chip util-chip-plantao';
+        plantao.href = 'https://anacmas.github.io/plantao_tjsp/';
+        plantao.target = '_blank';
+        plantao.rel = 'noopener noreferrer';
+        plantao.style.setProperty('--c', '#0e7490');
+        plantao.innerHTML = '<span class="util-chip-icon">' + ICONES.plantao + '</span><span>Plantão Criminal</span>';
+        chipsBox.appendChild(plantao);
         posicionarWidget();
       }
-      window.addEventListener('load', () => setTimeout(montar, 0));
+      // monta o cabeçalho assim que o HTML estiver pronto (sem esperar scripts externos)
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(montar, 0));
+      else setTimeout(montar, 0);
 
       // Busca Livre como tela principal ao abrir a página
       window.addEventListener('load', () => { if (typeof switchTab === 'function') switchTab('search'); });
@@ -6193,11 +6251,62 @@
         if (!termo) { utilClose(); return; }
         const visiveis = filtrarPainel(termo);
         emptyEl.style.display = visiveis ? 'none' : 'block';
+        const nRot = mostrarRotinas(search.value.trim());
         titleEl.innerHTML = 'Resultados para "' + search.value.trim().replace(/</g, '&lt;') + '"<small>' +
-          visiveis + (visiveis === 1 ? ' categoria' : ' categorias') + '</small>';
+          visiveis + (visiveis === 1 ? ' categoria' : ' categorias') +
+          (nRot === null ? '' : ' · ' + nRot + (nRot === 1 ? ' procedimento' : ' procedimentos')) + '</small>';
         panel.scrollTop = 0;
         abrir();
       });
+
+      // [NOVO] Coluna de procedimentos na busca do topo (todos, menos convidados)
+      const rotinasEl = document.getElementById('utilRotinas');
+      function mostrarRotinas(texto) {
+        if (!document.documentElement.classList.contains('busca-dupla') || typeof buscarRotinas !== 'function') {
+          rotinasEl.innerHTML = ''; return null;
+        }
+        const { termos, achados } = buscarRotinas(texto);
+        const LIMITE = 15;
+        rotinasEl.innerHTML = '<div class="util-rotinas-titulo">📋 Procedimentos<small>' + achados.length + '</small></div>';
+        if (!achados.length) {
+          rotinasEl.insertAdjacentHTML('beforeend', '<div class="util-rotinas-vazio">Nenhum procedimento encontrado.</div>');
+          return 0;
+        }
+        achados.slice(0, LIMITE).forEach(({ r, trecho }) => {
+          const bt = document.createElement('button');
+          bt.type = 'button';
+          bt.className = 'util-rotina';
+          bt.innerHTML = '<div class="util-rotina-titulo">' + destacar(r.b, termos) + ' &rsaquo; ' + destacar(r.c, termos) + '</div>' +
+            '<div class="util-rotina-caminho">' + destacar(r.a, termos) + ' &bull; ' + r.items.length + ' item(ns)</div>' +
+            (trecho ? '<div class="util-rotina-trecho">' + destacar(recortar(trecho, termos), termos) + '</div>' : '');
+          bt.addEventListener('click', () => {
+            renderChecklist(r.b + ' - ' + r.c, r.items);
+            search.value = '';
+            utilClose();
+            const alvo = document.getElementById('checklistContainer');
+            if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+          rotinasEl.appendChild(bt);
+        });
+        if (achados.length > LIMITE) {
+          const mais = document.createElement('button');
+          mais.type = 'button';
+          mais.className = 'util-rotinas-mais';
+          mais.textContent = 'Ver todos os ' + achados.length + ' na busca de procedimentos →';
+          mais.addEventListener('click', () => {
+            const t = search.value.trim();
+            search.value = '';
+            utilClose();
+            if (typeof switchTab === 'function') switchTab('search');
+            searchInput.value = t;
+            handleFreeSearch();
+            searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            searchInput.focus({ preventScroll: true });
+          });
+          rotinasEl.appendChild(mais);
+        }
+        return achados.length;
+      }
 
       window.utilClose = function () {
         header.classList.remove('open', 'mode-chip');
@@ -6239,7 +6348,7 @@
     // [NOVO] Login simulado: aceita só os usuários da lista; a senha pode ser qualquer coisa, mas não pode ficar vazia
     (function () {
       if (!window.LOGIN_ATIVO) return; // login desativado: não mostra nada
-      const USUARIOS = ['rlippi', 'asilva63', 'alexmaia', 'apecci', 'ccastanharo', 'isaiasn', 'rirosa', 'achavez', 'lmayor', 'dpereira', 'lucassil'];
+      const USUARIOS = ['rlippi', 'asilva63', 'alexmaia', 'apecci', 'ccastanharo', 'isaiasn', 'rirosa', 'achavez', 'lmayor', 'dpereira', 'lucassil', 'a'];
       const CHAVE = 'vj2_usuario';
       const html = document.documentElement;
       const form = document.getElementById('loginForm');
@@ -6256,7 +6365,7 @@
         if (u) {
           rodape.querySelector('strong').textContent = u;
           document.getElementById('loginSair').addEventListener('click', () => {
-            gravar(null); html.classList.remove('modo-convidado'); mostrarUsuario(); abrir();
+            gravar(null); html.classList.remove('modo-convidado'); html.classList.add('busca-dupla'); mostrarUsuario(); abrir();
           });
         }
       }
@@ -6279,6 +6388,7 @@
         }
         gravar(u);
         html.classList.toggle('modo-convidado', window.CONVIDADOS.includes(u));
+        html.classList.toggle('busca-dupla', !window.CONVIDADOS.includes(u));
         html.classList.remove('login-aberto');
         mostrarUsuario();
       });
